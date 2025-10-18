@@ -6,19 +6,23 @@
 #include <Windows.h>
 using namespace std;
 
-
 class Pet {
 protected:
     string name;
     int age;
 public:
     Pet(const string& n, int a) : name(n), age(a) {}
+    virtual ~Pet() {}
 
-    void Show() {
+    virtual void Show() {
         cout << "Ім'я: " << name << ", Вік: " << age << endl;
     }
+
+    virtual void Sound() = 0;
+    virtual void Type() = 0;
 };
 
+//---------------------------
 
 class Dog : public Pet {
 private:
@@ -26,18 +30,26 @@ private:
     string favoriteToy;
 public:
     Dog(const string& n, int a, const string& b, const string& ft)
-        : Pet(n, a), breed(b), favoriteToy (ft) {
+        : Pet(n, a), breed(b), favoriteToy(ft) {
     }
 
-    void Show() {
-        cout << "Собака "
-            << "\n  Ім'я: " << name
+    void Show() override {
+        cout<< "  Ім'я: " << name
             << "\n  Вік: " << age
-            << "\n  Порода: " << breed 
+            << "\n  Порода: " << breed
             << "\n  Улюблена іграшка: " << favoriteToy << endl;
+    }
+
+    void Sound() override {
+        cout << name << " каже: Гав" << endl;
+    }
+
+    void Type() override {
+        cout << "\nТип: Собака" << endl;
     }
 };
 
+//---------------------------
 
 class Cat : public Pet {
 private:
@@ -45,18 +57,26 @@ private:
     string favoriteActiviti;
 public:
     Cat(const string& n, int a, const string& c, const string& fa)
-        : Pet(n, a), color(c), favoriteActiviti(fa){
+        : Pet(n, a), color(c), favoriteActiviti(fa) {
     }
 
-    void Show() {
-        cout << "\n\nКішка" 
-            << "\n  Ім'я: " << name
+    void Show() override {
+       cout << "  Ім'я: " << name
             << "\n  Вік: " << age
-            << "\n  Колір: " << color 
+            << "\n  Колір: " << color
             << "\n  Улюблене заняття: " << favoriteActiviti << endl;
+    }
+
+    void Sound() override {
+        cout << name << " каже: Мяу" << endl;
+    }
+
+    void Type() override {
+        cout << "\nТип: Кішка" << endl;
     }
 };
 
+//---------------------------
 
 class Parrot : public Pet {
 private:
@@ -64,30 +84,71 @@ private:
     string peculiarti;
 public:
     Parrot(const string& n, int a, const string& s, const string& pa)
-        : Pet(n, a), species(s), peculiarti (pa) {
+        : Pet(n, a), species(s), peculiarti(pa) {
     }
 
-    void Show() {
-        cout << "\n\nПапуга "
-            << "\n  Ім'я: " << name
+    void Show() override {
+       cout << "  Ім'я: " << name
             << "\n  Вік: " << age
-            << "\n  Вид: " << species 
+            << "\n  Вид: " << species
             << "\n  Особливість: " << peculiarti << endl;
+    }
+
+    void Sound() override {
+        cout << name << " каже: Привіт" << endl;
+    }
+
+    void Type() override {
+        cout << "\nТип: Папуга" << endl;
     }
 };
 
-int main() {
+//---------------------------
 
+class Hamster : public Pet {
+private:
+    string color;
+    string favoriteFood;
+public:
+    Hamster(const string& n, int a, const string& c, const string& ff)
+        : Pet(n, a), color(c), favoriteFood(ff) {
+    }
+
+    void Show() override {
+        cout<< "  Ім'я: " << name
+            << "\n  Вік: " << age
+            << "\n  Колір: " << color
+            << "\n  Улюблена їжа: " << favoriteFood << endl;
+    }
+
+    void Sound() override {
+        cout << name << " каже: Пі-пі" << endl;
+    }
+
+    void Type() override {
+        cout << "\nТип: Хом’як" << endl;
+    }
+};
+
+//---------------------------
+
+int main() {
     SetConsoleCP(1251);
     SetConsoleOutputCP(1251);
 
     Dog dog("Бобік", 9, "Вовкодав", "Фрізбі");
     Cat cat("Мурка", 3, "Синьо-жовта", "Гризти провід");
     Parrot parrot("Джек", 2, "Ара", "Одноногий");
+    Hamster hamster("Пух", 1, "Білий", "Насіння");
 
-    dog.Show();
-    cat.Show();
-    parrot.Show();
+    Pet* pets[] = { &dog, &cat, &parrot, &hamster };
+
+    for (Pet* p : pets) {
+        p->Type();
+        p->Show();
+        p->Sound();
+        cout << "--------------------------" << endl;
+    }
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
